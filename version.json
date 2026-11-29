@@ -1,6 +1,6 @@
 {
- "ver": "2.40.1",
+ "ver": "2.41.0",
  "file": "leo.html",
- "sha256": "67fd3a4e454b19d43bd4c66faaa3d37f994c78c666a0109566dea7c83ef81d59",
- "notes": "업데이트 시험용 (내용 변경 없음)"
+ "sha256": "81fc58d4bb40a462ec9bcd185ab70cdef587c91cf15ea9386a78bec58fe5df1c",
+ "notes": "구조대: e사람 근무상황 가져오기 · 내일 준비 (배포용은 변경 없음)"
 }
