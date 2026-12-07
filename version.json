@@ -1,6 +1,6 @@
 {
- "ver": "2.41.0",
+ "ver": "2.54.0",
  "file": "leo.html",
- "sha256": "81fc58d4bb40a462ec9bcd185ab70cdef587c91cf15ea9386a78bec58fe5df1c",
- "notes": "안정성 개선"
+ "sha256": "4e2ddc08a01e7db6c9b37b4a60c9fb943c5c4ea47c6aaaa3705d9455d5ac5936",
+ "notes": "설치형: 인수인계 첨부를 공유폴더 원본 그대로 열기 · 원클릭 보고서 · 파일 칸 끌어다 놓기 · 안정성 개선"
 }
