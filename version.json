@@ -1,6 +1,6 @@
 {
- "ver": "2.60.2",
+ "ver": "2.60.3",
  "file": "leo.html",
- "sha256": "d522171bb4e0ab2b3245b1e8404870415336af5b8c09e8e4a66b36dd7d35cac0",
- "notes": "바탕색을 연한 베이지로"
+ "sha256": "b0b715787843bb95ea848af70f98bc191d4fd0e7aa8515bdfa782cbbdea77e99",
+ "notes": "주간·월간업무보고 파일 이름에서 날짜 빼기"
 }
