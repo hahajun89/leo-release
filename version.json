@@ -1,6 +1,6 @@
 {
- "ver": "2.59.1",
+ "ver": "2.59.2",
  "file": "leo.html",
- "sha256": "19bbb320f56cc3aaf59b518c24c810406a9cc8ccbecb978f260eb55d17cec54b",
- "notes": "알림이 아래 메뉴에 가리지 않게 · 영상 내역 지우면 만든 대장도 새로 맞춤"
+ "sha256": "32e50ee292dc4e5d7782b80c3530aeb85a70f76a05af4243acdf0df02cdf3efe",
+ "notes": "담기 목록 수량칸 줄맞춤 · 근무자 자격 고르기 목록"
 }
