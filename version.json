@@ -1,6 +1,6 @@
 {
- "ver": "2.61.5",
+ "ver": "2.61.6",
  "file": "leo.html",
- "sha256": "b8eda32590ca2a1b9645b35de66cdddcd85597e1338f2f50fddce359cbf0aa9c",
- "notes": "단톡 공지 단계 번호 · 스마트의료지도 ✓ · 월간 목록 짧은 이름 · 소독 원본 줄 정리"
+ "sha256": "a0e1dcf8c57fdd26de0cc5bcf4613520d0c0a00794d9c0b67231b19ee6fbaef9",
+ "notes": "엑셀 안내 문구 · 설치형에서 첨부 편집용 다운로드 폴더 숨김"
 }
