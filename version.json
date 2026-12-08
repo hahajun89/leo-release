@@ -1,6 +1,6 @@
 {
- "ver": "2.61.2",
+ "ver": "2.61.3",
  "file": "leo.html",
- "sha256": "14266f5fa2ad31cfcb809900f9bb9c8bc71d021c8ebbed5f7119ba6ed66231c8",
- "notes": "전체 메뉴 순서 바꾸기 · 많이 쓴 물품 순위 · 줄 맞춤"
+ "sha256": "fc366353fc2cfc08ce628efe59cecbfb434b0f37f3c8ad7a1a5adaf21d2826b1",
+ "notes": "전체 점검 · 안 쓰는 코드 정리 · 버튼 이름 통일 · 이수현황 사본도 보고서 폴더로"
 }
