@@ -1,6 +1,6 @@
 {
- "ver": "2.59.3",
+ "ver": "2.60.0",
  "file": "leo.html",
- "sha256": "dde3175f59c7083ff0c4e309eaf7c79a81a1c8d4acd39b1f0de516ea3e279bf5",
- "notes": "물품 청구 탭 개수를 색 칸에 담아 보기 쉽게"
+ "sha256": "759c5a3e9596559a5429785758b42729552add2c6c6334d5f58c45217c8d9f4f",
+ "notes": "Paperlogy 폰트 · 작업 끝 「열기」 버튼(설치형) · 메뉴 뒤 어둡기"
 }
