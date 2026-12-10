@@ -1,6 +1,6 @@
 {
- "ver": "2.61.12",
+ "ver": "2.62.0",
  "file": "leo.html",
- "sha256": "0bc17e4db50204e51a12cf3b5a34aaa0f7e5ceb50d49f0816281249d6ec9ba5e",
- "notes": "첫 화면 1480px · 작성자 이름 잘림 수정"
+ "sha256": "39433b454a2362c2d2ad59fd1d189cadfac25a21ea5cbcf314e28dade8b3f43b",
+ "notes": "배포용 출장여비 정산 · 출장여비 화면 D-2 배치"
 }
