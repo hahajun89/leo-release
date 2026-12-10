@@ -1,6 +1,6 @@
 {
- "ver": "2.62.0",
+ "ver": "2.62.1",
  "file": "leo.html",
- "sha256": "39433b454a2362c2d2ad59fd1d189cadfac25a21ea5cbcf314e28dade8b3f43b",
- "notes": "배포용 출장여비 정산 · 출장여비 화면 D-2 배치"
+ "sha256": "e3f43fdd8e7aa6a0ff9e34cec968bf4efd5f764b2017e2ed8c84ec76c5f95ea1",
+ "notes": "배포 전 정리: 말투 통일 · 준비 상태 줄 맞춤 · 유효기간 첫 화면 · 통계 카드"
 }
