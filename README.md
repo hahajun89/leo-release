@@ -11,20 +11,19 @@
 3. "알 수 없는 게시자" 창이 뜨면 「추가 정보 → 실행」을 눌러요.
 4. 설치 뒤에는 레오가 새 버전을 알아서 받아요. 다시 설치할 필요가 없어요.
 
-▶ [처음 설치하기 영상 보기](https://youtu.be/ZiZK-OX0oyU)
+▶ [처음 설치하기 영상 보기](https://youtu.be/4CRHx4_vtm0)
 
 ## 사용법 영상
 
 | | 영상 |
 |---|---|
-| 00 | [처음 설치하기](https://youtu.be/ZiZK-OX0oyU) |
-| 01 | [소모품 입력](https://youtu.be/0YcW8XW5qUU) |
-| 02 | [인수인계](https://youtu.be/mASg2q_fXkY) |
-| 03 | [유효기간 관리](https://youtu.be/0yNDcJQTRwQ) |
-| 04 | [정기보고 (주간·월간)](https://youtu.be/bDjlCl65aQg) |
-| 05 | [동향보고 쓰기](https://youtu.be/jkGD4VASXfg) |
-| 06 | [스마트의료지도 기록지](https://youtu.be/9C0hdakJ1aQ) |
-| 07 | [한눈에 보기](https://youtu.be/Wxai_hX8CAg) |
+| 00 | [처음 설치하기](https://youtu.be/4CRHx4_vtm0) |
+| 01 | [소모품 입력](https://youtu.be/eaGrozSf2AA) |
+| 02 | [인수인계](https://youtu.be/FWZFmnVnZac) |
+| 03 | [유효기간 관리](https://youtu.be/08s8oz2V6Ow) |
+| 04 | [정기보고 (주간·월간)](https://youtu.be/l7zEqAiIDlg) |
+| 05 | [활동일지 보고 (동향보고 · 스마트의료지도)](https://youtu.be/QynDjlta0po) |
+| 07 | [한눈에 보기](https://youtu.be/GTREos_ARxM) |
 | 08 | [출장여비 정산](https://youtu.be/bpVkwAVeTpc) |
 
 레오 안에서도 각 화면 제목 옆 「▶ 사용법 영상」 버튼으로 볼 수 있어요.
