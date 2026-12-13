@@ -25,6 +25,7 @@
 | 05 | [동향보고 쓰기](https://youtu.be/jkGD4VASXfg) |
 | 06 | [스마트의료지도 기록지](https://youtu.be/9C0hdakJ1aQ) |
 | 07 | [한눈에 보기](https://youtu.be/Wxai_hX8CAg) |
+| 08 | [출장여비 정산](https://youtu.be/bpVkwAVeTpc) |
 
 레오 안에서도 각 화면 제목 옆 「▶ 사용법 영상」 버튼으로 볼 수 있어요.
 
