@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레오 모바일 · 알림 키 만들기</title>
+<style>
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:#EFEAE0;color:#1F2A36;max-width:720px;margin:0 auto;padding:1.2rem;line-height:1.6}
+h1{font-size:1.3rem}.card{background:#fff;border:1px solid #E2DCD3;border-radius:14px;padding:1rem;margin-top:1rem}
+button{font:inherit;font-weight:800;border-radius:10px;padding:.6rem 1rem;border:1.5px solid #CFC8BE;background:#fff;cursor:pointer}
+button.p{background:#C94F0B;border-color:#C94F0B;color:#fff}
+textarea{width:100%;font:13px/1.5 Consolas,monospace;border:1px solid #CFC8BE;border-radius:8px;padding:.5rem;margin:.4rem 0;word-break:break-all}
+.warn{background:#FFF4E5;border:1px solid #F0C98A;border-radius:10px;padding:.6rem .8rem;margin-top:.6rem}
+.meta{color:#6b645d;font-size:.9rem}
+</style></head><body>
+<h1>레오 모바일 · 알림 키 만들기</h1>
+<p class="meta">처음 한 번만 해요. 키는 이 화면 안에서만 만들어지고 어디에도 보내지 않아요. 창을 닫으면 사라져요.</p>
+<button class="p" id="go">키 만들기</button>
+<div id="out" hidden>
+  <div class="card"><b>① 공개 키</b> <span class="meta">— 알려 줘도 되는 키예요 (앱 설정과 수파베이스 비밀 값 VAPID_PUBLIC)</span>
+    <textarea id="pub" rows="2" readonly></textarea><button data-c="pub">복사</button></div>
+  <div class="card"><b>② 비밀 키</b> <span class="meta">— 수파베이스 비밀 값 VAPID_PRIVATE_JWK 에만 넣어요</span>
+    <textarea id="prv" rows="5" readonly></textarea><button data-c="prv">복사</button>
+    <div class="warn">이 비밀 키는 채팅·메신저·메일로 보내지 마세요. 수파베이스에 붙여 넣은 뒤에는 따로 보관하지 않아도 돼요.</div></div>
+  <p class="meta">키를 다시 만들면 예전 키로 켠 알림은 모두 다시 켜야 해요.</p>
+</div>
+<script>
+var b64u = function (buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+document.getElementById("go").onclick = async function () {
+  if (document.getElementById("pub").value && !confirm("새 키를 만들까요? 지금 보이는 키는 사라져요.")) return;
+  var k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  document.getElementById("pub").value = b64u(await crypto.subtle.exportKey("raw", k.publicKey));
+  document.getElementById("prv").value = JSON.stringify(await crypto.subtle.exportKey("jwk", k.privateKey));
+  document.getElementById("out").hidden = false;
+};
+document.addEventListener("click", function (e) {
+  var c = e.target.dataset && e.target.dataset.c; if (!c) return;
+  var t = document.getElementById(c); t.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(function () { document.execCommand("copy"); }).then(function () { e.target.textContent = "복사했어요"; setTimeout(function () { e.target.textContent = "복사"; }, 1500); });
+});
+</script></body></html>
