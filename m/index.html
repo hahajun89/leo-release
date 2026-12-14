@@ -69,7 +69,7 @@ code.k{display:block;background:#F6F2E9;border-radius:8px;padding:.5rem .6rem;fo
 <script>
 (function () {
   "use strict";
-  var VER = "0.1.0";
+  var VER = "0.1.1";
   var CFG = window.LEO_CONFIG || {};
   var $app = document.getElementById("app");
   var S = { page: "feed", filter: "all", open: null, me: null, members: [], posts: [], busy: false, err: "", form: null };
@@ -117,6 +117,7 @@ code.k{display:block;background:#F6F2E9;border-radius:8px;padding:.5rem .6rem;fo
       members: async function () { return chk(await sb.from("members").select("id,name,team,role").order("team").order("name")); },
       posts: async function () { return chk(await sb.from("posts").select("*, reads(member)").order("created_at", { ascending: false }).limit(60)); },
       addPost: async function (p) { return chk(await sb.from("posts").insert(p).select().single()); },
+      notify: async function (id) { var r = await sb.functions.invoke("push", { body: { id: id } }); if (r.error) throw r.error; return r.data; },
       delPost: async function (id) { chk(await sb.from("posts").delete().eq("id", id)); },
       read: async function (post, uid) { var r = await sb.from("reads").upsert({ post: post, member: uid }, { onConflict: "post,member", ignoreDuplicates: true }); if (r.error) throw r.error; },
       saveMe: async function (uid, v) { return chk(await sb.from("members").update(v).eq("id", uid).select().single()); },
@@ -301,9 +302,11 @@ code.k{display:block;background:#F6F2E9;border-radius:8px;padding:.5rem .6rem;fo
     if (!title) return toast("제목을 적어 주세요");
     S.busy = true; render();
     try {
-      await API.addPost({ kind: "notice", title: title, body: f.body.trim(), target: f.target, important: !!f.important });
+      var np = await API.addPost({ kind: "notice", title: title, body: f.body.trim(), target: f.target, important: !!f.important });
       S.form = null; S.page = "feed"; S.filter = "all";
       toast("공지를 올렸어요");
+      // 알림 보내기 (실패해도 글은 이미 올라감)
+      API.notify && np && API.notify(np.id).then(function (r) { r && r.sent && toast("공지를 올렸어요 · " + r.sent + "대에 알림을 보냈어요"); }).catch(function () {});
       await load();
     } catch (e) { S.busy = false; render(); toast(emsg(e)); }
   }
