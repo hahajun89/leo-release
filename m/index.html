@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F2A36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="레오">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>레오 LEO</title>
+<style>
+:root{--ink:#1F2A36;--bg:#EFEAE0;--line:#E2DCD3;--accent:#C94F0B;--fill:#E0661F;--mute:#6b645d}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+#app{max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .8rem;display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.05rem}
+.top small{font-weight:500;opacity:.75;font-size:.8rem}
+.top .r{margin-left:auto;font-size:.8rem;font-weight:600;opacity:.9}
+.top .back{background:none;border:0;color:#fff;font-size:1.05rem;font-weight:800;padding:0;cursor:pointer}
+main{flex:1;padding:.8rem .8rem 6rem;display:flex;flex-direction:column;gap:.7rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;box-shadow:0 1px 2px #1f2a360d}
+.post{cursor:pointer;text-align:left;width:100%;display:block}
+.post.new{border-left:4px solid var(--fill)}
+.post h3{font-size:1rem;line-height:1.4;margin-top:.15rem;word-break:keep-all;overflow-wrap:anywhere}
+.post .bd{margin-top:.5rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.meta{font-size:.8rem;color:var(--mute)}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:.75rem;font-weight:800;margin-right:.3rem}
+.t-notice{background:#EEF3EA;color:#3d6b3f}.t-recruit{background:#E3ECF7;color:#2F5E95}.t-handover{background:#FDE9D6;color:#B5400F}.t-imp{background:var(--accent);color:#fff}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{border:1.5px solid #CFC8BE;border-radius:99px;padding:.35rem .8rem;font-size:.85rem;background:#fff;cursor:pointer;min-height:2.3rem}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:.4rem;border-radius:11px;padding:.7rem 1rem;font-weight:800;border:1.5px solid #CFC8BE;background:#fff;cursor:pointer;min-height:2.9rem;width:100%}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.d{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.s{width:auto;min-height:2.3rem;padding:.35rem .8rem;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:default}
+.in{width:100%;border:1.5px solid #CFC8BE;border-radius:10px;background:#fff;padding:.65rem .75rem;min-height:2.9rem}
+textarea.in{min-height:7.5rem;resize:vertical}
+.f{display:flex;flex-direction:column;gap:.3rem;font-size:.85rem;font-weight:700;color:#5e5850}
+.f .in{font-weight:400;color:var(--ink);font-size:1rem}
+.row{display:flex;gap:.5rem;align-items:center}
+.between{justify-content:space-between}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.dock div{display:flex;width:100%;max-width:640px}
+.dock button{flex:1;background:none;border:0;color:#cfd6de;font-size:.75rem;font-weight:700;padding:.6rem 0 .7rem;cursor:pointer}
+.dock button[aria-current=page]{background:var(--fill);color:#fff}
+.dock b{display:block;font-size:1.1rem;line-height:1.2}
+.fab{position:fixed;right:max(1rem,calc(50% - 320px + 1rem));bottom:calc(4.6rem + env(safe-area-inset-bottom));z-index:6;border-radius:99px;background:var(--accent);color:#fff;border:0;font-weight:800;padding:.8rem 1.1rem;box-shadow:0 10px 24px -6px #1f2a3680;cursor:pointer}
+.empty{text-align:center;color:var(--mute);padding:2.5rem 1rem;font-size:.95rem}
+.rd{margin-top:.6rem;border-top:1px solid #F0EBE3;padding-top:.5rem;font-size:.85rem}
+.rd b{font-weight:800}
+.warn{background:#FFF4E5;border:1px solid #F0C98A;border-radius:10px;padding:.55rem .7rem;font-size:.85rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(5rem + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:12px;padding:.7rem 1rem;font-size:.9rem;z-index:20;max-width:90vw;box-shadow:0 10px 24px -6px #1f2a3680}
+h2{font-size:1.05rem}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-top:1px solid #F0EBE3;font-size:.95rem}
+.kv:first-of-type{border-top:0}
+code.k{display:block;background:#F6F2E9;border-radius:8px;padding:.5rem .6rem;font-size:.75rem;word-break:break-all;user-select:all;margin-top:.3rem}
+.logo{width:84px;height:84px;margin:1.2rem auto .2rem;display:block}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  "use strict";
+  var VER = "0.1.0";
+  var CFG = window.LEO_CONFIG || {};
+  var $app = document.getElementById("app");
+  var S = { page: "feed", filter: "all", open: null, me: null, members: [], posts: [], busy: false, err: "", form: null };
+  var KIND = { notice: "공지", recruit: "모집", handover: "인수인계" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ago(t) {
+    var d = new Date(t), n = Date.now() - d.getTime(), m = Math.floor(n / 60000);
+    if (m < 1) return "방금";
+    if (m < 60) return m + "분 전";
+    if (m < 1440) return Math.floor(m / 60) + "시간 전";
+    if (m < 2880) return "어제";
+    return d.getMonth() + 1 + "/" + d.getDate();
+  }
+  function toast(msg) {
+    var o = document.querySelector(".toast");
+    o && o.remove();
+    var t = document.createElement("div");
+    t.className = "toast";
+    t.setAttribute("role", "status");
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3800);
+  }
+  function emsg(e) {
+    var m = (e && (e.message || e.error_description || e.msg)) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "서버에 연결하지 못했어요 · 인터넷을 확인해 주세요";
+    return m;
+  }
+
+  // ── 서버 (수파베이스). 시험할 때는 window.__LEO_FAKE__ 로 바꿔 끼움
+  function realApi() {
+    var sb = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true } });
+    var chk = function (r) { if (r.error) throw r.error; return r.data; };
+    return {
+      uid: async function () { var s = chk(await sb.auth.getSession()); return s.session ? s.session.user.id : null; },
+      signIn: async function () { var d = chk(await sb.auth.signInAnonymously()); return d.user.id; },
+      signOut: async function () { await sb.auth.signOut(); },
+      me: async function (uid) { return chk(await sb.from("members").select("*").eq("id", uid).maybeSingle()); },
+      join: async function (code, name, team) { return chk(await sb.rpc("join_center", { p_code: code, p_name: name, p_team: team })); },
+      members: async function () { return chk(await sb.from("members").select("id,name,team,role").order("team").order("name")); },
+      posts: async function () { return chk(await sb.from("posts").select("*, reads(member)").order("created_at", { ascending: false }).limit(60)); },
+      addPost: async function (p) { return chk(await sb.from("posts").insert(p).select().single()); },
+      delPost: async function (id) { chk(await sb.from("posts").delete().eq("id", id)); },
+      read: async function (post, uid) { var r = await sb.from("reads").upsert({ post: post, member: uid }, { onConflict: "post,member", ignoreDuplicates: true }); if (r.error) throw r.error; },
+      saveMe: async function (uid, v) { return chk(await sb.from("members").update(v).eq("id", uid).select().single()); },
+      setInvite: async function (code) { chk(await sb.rpc("set_invite", { p_code: code })); },
+      saveSub: async function (uid, s) { chk(await sb.from("push_subs").upsert({ endpoint: s.endpoint, member: uid, p256dh: s.p256dh, auth: s.auth, ua: navigator.userAgent.slice(0, 120) }, { onConflict: "endpoint" })); },
+      delSub: async function (endpoint) { chk(await sb.from("push_subs").delete().eq("endpoint", endpoint)); }
+    };
+  }
+  var API = null, UID = null;
+
+  // ── 그리기
+  function top(title, back) {
+    return (
+      '<header class="top">' +
+      (back ? '<button class="back" data-act="go" data-p="' + back + '" aria-label="뒤로">‹ ' + esc(title) + "</button>" : "LEO" + (CFG.center ? " <small>· " + esc(CFG.center) + "</small>" : "")) +
+      (S.me && !back ? '<span class="r">' + (S.me.team ? S.me.team + "팀 " : "") + esc(S.me.name) + "</span>" : "") +
+      "</header>"
+    );
+  }
+  function dock() {
+    var it = [["feed", "●", "소식"], ["more", "⋯", "더 보기"]];
+    return (
+      '<nav class="dock" aria-label="메뉴"><div>' +
+      it.map(function (x) {
+        return '<button type="button" data-act="go" data-p="' + x[0] + '"' + (S.page === x[0] ? ' aria-current="page"' : "") + "><b>" + x[1] + "</b>" + x[2] + "</button>";
+      }).join("") +
+      "</div></nav>"
+    );
+  }
+  function isRead(p) {
+    return p.author === UID || (p.reads || []).some(function (r) { return r.member === UID; });
+  }
+  function forMe(p) {
+    return p.target === "all" || p.author === UID || String(S.me.team) === p.target;
+  }
+  function targets(p) {
+    return S.members.filter(function (m) { return m.id !== p.author && (p.target === "all" || String(m.team) === p.target); });
+  }
+  function postCard(p) {
+    var on = S.open === p.id, rd = isRead(p), T = targets(p),
+      got = T.filter(function (m) { return (p.reads || []).some(function (r) { return r.member === m.id; }); }),
+      not = T.filter(function (m) { return got.indexOf(m) < 0; }),
+      mine = p.author === UID || (S.me && S.me.role === "admin");
+    return (
+      '<article class="card post' + (rd ? "" : " new") + '" data-act="open" data-id="' + p.id + '" role="button" tabindex="0" aria-expanded="' + on + '">' +
+      (p.important ? '<span class="tag t-imp">중요</span>' : "") +
+      '<span class="tag t-' + p.kind + '">' + (KIND[p.kind] || "소식") + "</span>" +
+      '<span class="meta">' + esc(p.author_name || "") + " · " + ago(p.created_at) + (p.target !== "all" ? " · " + p.target + "팀에게" : "") + "</span>" +
+      "<h3>" + esc(p.title) + "</h3>" +
+      (on
+        ? (p.body ? '<div class="bd">' + esc(p.body) + "</div>" : "") +
+          '<div class="rd"><b>읽음 ' + got.length + " / " + T.length + "명</b>" +
+          (not.length ? '<div class="meta">아직: ' + not.map(function (m) { return esc((m.team ? m.team + "팀 " : "") + m.name); }).join(", ") + "</div>" : T.length ? '<div class="meta">모두 읽었어요</div>' : "") +
+          (mine ? '<div class="row" style="justify-content:flex-end;margin-top:.4rem"><button type="button" class="btn s" data-act="del" data-id="' + p.id + '">지우기</button></div>' : "") +
+          "</div>"
+        : '<div class="meta">읽음 ' + got.length + " / " + T.length + "명</div>") +
+      "</article>"
+    );
+  }
+  function feed() {
+    var L = S.posts.filter(forMe), F = S.filter === "all" ? L : L.filter(function (p) { return p.kind === S.filter; }),
+      n = function (k) { return L.filter(function (p) { return (k === "all" || p.kind === k) && !isRead(p); }).length; },
+      kinds = ["all"].concat(Object.keys(KIND).filter(function (k) { return k === "notice" || L.some(function (p) { return p.kind === k; }); }));
+    return (
+      top() +
+      "<main>" +
+      '<div class="chips" role="group" aria-label="보기">' +
+      kinds.map(function (k) {
+        return '<button type="button" class="chip" data-act="filter" data-f="' + k + '" aria-pressed="' + (S.filter === k) + '">' + (k === "all" ? "전체" : KIND[k]) + (n(k) ? " " + n(k) : "") + "</button>";
+      }).join("") +
+      "</div>" +
+      (S.err ? '<div class="warn">' + esc(S.err) + ' <button type="button" class="btn s" data-act="reload" style="margin-top:.4rem">다시 불러오기</button></div>' : "") +
+      (F.length ? F.map(postCard).join("") : '<div class="empty">' + (S.busy ? "불러오는 중…" : "아직 올라온 소식이 없어요") + "</div>") +
+      "</main>" +
+      '<button type="button" class="fab" data-act="go" data-p="write">＋ 공지 쓰기</button>' +
+      dock()
+    );
+  }
+  function write() {
+    var f = (S.form = S.form || { title: "", body: "", target: "all", important: false }),
+      teams = Array.from(new Set(S.members.map(function (m) { return m.team; }).filter(Boolean))).sort();
+    return (
+      top("공지 쓰기", "feed") +
+      "<main>" +
+      '<div class="warn">환자 정보 · 실명이 드러나는 사건 내용은 적지 마세요.</div>' +
+      '<label class="f">제목<input class="in" id="w-title" maxlength="100" value="' + esc(f.title) + '" placeholder="예: 12/20 구급차 정기 소독 일정 안내"></label>' +
+      '<label class="f">내용<textarea class="in" id="w-body" maxlength="2000" placeholder="안 적어도 돼요">' + esc(f.body) + "</textarea></label>" +
+      '<div class="f">받는 사람<div class="chips" role="group" aria-label="받는 사람">' +
+      [["all", "센터 전체"]].concat(teams.map(function (t) { return [String(t), t + "팀"]; })).map(function (x) {
+        return '<button type="button" class="chip" data-act="w-target" data-v="' + x[0] + '" aria-pressed="' + (f.target === x[0]) + '">' + x[1] + "</button>";
+      }).join("") +
+      "</div></div>" +
+      '<button type="button" class="chip" data-act="w-imp" aria-pressed="' + !!f.important + '" style="align-self:flex-start">중요 알림으로 보내기</button>' +
+      '<button type="button" class="btn d" data-act="w-save"' + (S.busy ? " disabled" : "") + ">알림과 함께 올리기</button>" +
+      "</main>" + dock()
+    );
+  }
+  function pushState() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "none";
+    return Notification.permission;
+  }
+  function isIos() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+  function isStandalone() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+  function more() {
+    var ps = pushState(), adm = S.me.role === "admin";
+    return (
+      top() +
+      "<main>" +
+      '<section class="card"><h2>내 정보</h2><div class="row" style="margin-top:.6rem;align-items:flex-end"><label class="f" style="flex:1">이름<input class="in" id="m-name" maxlength="20" value="' + esc(S.me.name) + '"></label><label class="f" style="width:5.5rem">팀<select class="in" id="m-team">' +
+      [1, 2, 3].map(function (t) { return "<option" + (S.me.team === t ? " selected" : "") + ">" + t + "</option>"; }).join("") +
+      '</select></label></div><button type="button" class="btn s" data-act="m-save" style="margin-top:.6rem">저장</button></section>' +
+      '<section class="card"><h2>알림</h2>' +
+      (ps === "none"
+        ? isIos() && !isStandalone()
+          ? '<p class="meta" style="margin-top:.4rem">아이폰은 홈 화면에 추가한 뒤에 알림을 받을 수 있어요.<br>① 아래 가운데 <b>공유</b> 버튼 → ② <b>홈 화면에 추가</b> → ③ 홈 화면의 레오를 열고 이 화면에서 「알림 켜기」</p>'
+          : '<p class="meta" style="margin-top:.4rem">이 브라우저는 알림을 받을 수 없어요. 크롬·엣지·삼성 인터넷에서 열어 주세요.</p>'
+        : !CFG.vapid
+          ? '<p class="meta" style="margin-top:.4rem">알림 키가 아직 설정되지 않았어요' + (adm ? " · 아래 「알림 키 만들기」를 먼저 해 주세요." : " · 관리자에게 알려 주세요.") + "</p>"
+          : ps === "denied"
+            ? '<p class="meta" style="margin-top:.4rem">알림이 차단되어 있어요. 브라우저(또는 휴대폰) 설정에서 이 사이트의 알림을 허용해 주세요.</p>'
+            : '<p class="meta" style="margin-top:.4rem">' + (S.subOn ? "이 기기로 알림을 받고 있어요." : "새 공지가 올라오면 이 기기로 알려 드려요.") + '</p><button type="button" class="btn ' + (S.subOn ? "" : "p") + '" data-act="' + (S.subOn ? "push-off" : "push-on") + '" style="margin-top:.6rem">' + (S.subOn ? "이 기기 알림 끄기" : "알림 켜기") + "</button>") +
+      "</section>" +
+      '<section class="card"><h2>센터 사람 ' + S.members.length + "명</h2>" +
+      S.members.map(function (m) { return '<div class="kv"><span>' + esc((m.team ? m.team + "팀 " : "") + m.name) + '</span><span class="meta">' + (m.role === "admin" ? "관리자" : "") + "</span></div>"; }).join("") +
+      "</section>" +
+      (adm
+        ? '<section class="card"><h2>관리자</h2><label class="f" style="margin-top:.6rem">초대 코드 바꾸기 (8자 이상)<input class="in" id="a-code" autocomplete="off" placeholder="새 초대 코드"></label><button type="button" class="btn s" data-act="a-code" style="margin-top:.5rem">바꾸기</button>' +
+          '<div style="margin-top:1rem"><b>알림 키 만들기</b><p class="meta">처음 한 번만 해요. 만든 키는 이 화면에만 보이고 어디에도 보내지 않아요.</p><button type="button" class="btn s" data-act="a-vapid" style="margin-top:.4rem">키 만들기</button><div id="a-vout">' + (S.vapidOut || "") + "</div></div></section>"
+        : "") +
+      '<section class="card"><div class="kv"><span>레오 모바일</span><span class="meta">' + VER + '</span></div><button type="button" class="btn s" data-act="leave" style="margin-top:.5rem">이 기기에서 나가기</button></section>' +
+      "</main>" + dock()
+    );
+  }
+  function joinPage() {
+    return (
+      "<main>" +
+      '<img class="logo" src="icon-192.png" alt="">' +
+      '<h2 style="text-align:center">레오 LEO</h2><p class="meta" style="text-align:center">센터에서 받은 초대 코드로 들어와요</p>' +
+      '<label class="f">초대 코드<input class="in" id="j-code" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
+      '<div class="row" style="align-items:flex-end"><label class="f" style="flex:1">이름<input class="in" id="j-name" maxlength="20" autocomplete="name"></label><label class="f" style="width:5.5rem">팀<select class="in" id="j-team"><option>1</option><option>2</option><option>3</option></select></label></div>' +
+      (S.err ? '<div class="warn">' + esc(S.err) + "</div>" : "") +
+      '<button type="button" class="btn p" data-act="join"' + (S.busy ? " disabled" : "") + ">" + (S.busy ? "들어가는 중…" : "들어가기") + "</button>" +
+      "</main>"
+    );
+  }
+  function setupPage(why) {
+    return '<main><img class="logo" src="icon-192.png" alt=""><h2 style="text-align:center">레오 모바일</h2><div class="warn">' + esc(why) + "</div></main>";
+  }
+  function render() {
+    var keep = document.activeElement && document.activeElement.id;
+    $app.innerHTML = !S.me ? joinPage() : S.page === "write" ? write() : S.page === "more" ? more() : feed();
+    keep && document.getElementById(keep) && document.getElementById(keep).focus();
+  }
+
+  // ── 동작
+  async function load() {
+    S.busy = true; S.err = "";
+    try {
+      var r = await Promise.all([API.members(), API.posts()]);
+      S.members = r[0]; S.posts = r[1];
+    } catch (e) { S.err = emsg(e); }
+    S.busy = false; render();
+  }
+  async function openPost(id) {
+    if (S.open === id) { S.open = null; return render(); }
+    S.open = id; render();
+    var p = S.posts.find(function (x) { return x.id === id; });
+    if (p && !isRead(p)) {
+      (p.reads = p.reads || []).push({ member: UID });
+      render();
+      try { await API.read(id, UID); } catch (e) {}
+    }
+  }
+  function grabForm() {
+    var f = S.form; if (!f) return;
+    var t = document.getElementById("w-title"), b = document.getElementById("w-body");
+    t && (f.title = t.value); b && (f.body = b.value);
+  }
+  async function savePost() {
+    grabForm();
+    var f = S.form, title = f.title.trim();
+    if (!title) return toast("제목을 적어 주세요");
+    S.busy = true; render();
+    try {
+      await API.addPost({ kind: "notice", title: title, body: f.body.trim(), target: f.target, important: !!f.important });
+      S.form = null; S.page = "feed"; S.filter = "all";
+      toast("공지를 올렸어요");
+      await load();
+    } catch (e) { S.busy = false; render(); toast(emsg(e)); }
+  }
+  async function join() {
+    var code = document.getElementById("j-code").value.trim(), name = document.getElementById("j-name").value.trim(), team = +document.getElementById("j-team").value;
+    if (!code || !name) { S.err = "초대 코드와 이름을 적어 주세요"; return render(); }
+    S.busy = true; S.err = ""; render();
+    try {
+      UID = (await API.uid()) || (await API.signIn());
+      S.me = await API.join(code, name, team);
+      S.busy = false; S.page = "feed";
+      "serviceWorker" in navigator && swReg().catch(function () {});
+      await load();
+    } catch (e) {
+      S.busy = false; S.err = emsg(e); render();
+      var c = document.getElementById("j-code"), n = document.getElementById("j-name"), t = document.getElementById("j-team");
+      c && (c.value = code); n && (n.value = name); t && (t.value = String(team));
+    }
+  }
+  function b64u(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function unb64u(s) { return Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), function (c) { return c.charCodeAt(0); }); }
+  async function swReg() { return navigator.serviceWorker.register("sw.js"); }
+  async function subCheck() {
+    try {
+      if (pushState() === "none") return;
+      var r = await navigator.serviceWorker.getRegistration();
+      var s = r && (await r.pushManager.getSubscription());
+      S.subOn = !!s;
+    } catch (e) { S.subOn = false; }
+  }
+  async function pushOn() {
+    try {
+      var perm = await Notification.requestPermission();
+      if (perm !== "granted") { render(); return toast("알림을 허용하지 않았어요"); }
+      var r = await swReg();
+      await navigator.serviceWorker.ready;
+      var s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(CFG.vapid) });
+      var j = s.toJSON();
+      await API.saveSub(UID, { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
+      S.subOn = true; render(); toast("이 기기로 알림을 받아요");
+    } catch (e) { render(); toast("알림을 켜지 못했어요 · " + emsg(e)); }
+  }
+  async function pushOff() {
+    try {
+      var r = await navigator.serviceWorker.getRegistration(), s = r && (await r.pushManager.getSubscription());
+      if (s) { await API.delSub(s.endpoint).catch(function () {}); await s.unsubscribe(); }
+      S.subOn = false; render(); toast("이 기기 알림을 껐어요");
+    } catch (e) { toast(emsg(e)); }
+  }
+  async function makeVapid() {
+    var k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    var pub = b64u(await crypto.subtle.exportKey("raw", k.publicKey)), jwk = await crypto.subtle.exportKey("jwk", k.privateKey);
+    S.vapidOut =
+      '<p class="meta" style="margin-top:.6rem">① 공개 키 — <b>config.js 의 vapid</b> 와 수파베이스 비밀 값 <b>VAPID_PUBLIC</b> 에 넣어요</p><code class="k" id="v-pub">' + esc(pub) + "</code>" +
+      '<p class="meta" style="margin-top:.6rem">② 비밀 키 — 수파베이스 비밀 값 <b>VAPID_PRIVATE_JWK</b> 에만 넣어요. 다른 곳에 적거나 보내지 마세요</p><code class="k" id="v-prv">' + esc(JSON.stringify(jwk)) + "</code>" +
+      '<p class="meta" style="margin-top:.6rem">이 화면을 벗어나면 다시 볼 수 없어요. 키를 다시 만들면 모두가 알림을 다시 켜야 해요.</p>';
+    render();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var e = ev.target.closest && ev.target.closest("[data-act]");
+    if (!e) return;
+    var a = e.dataset.act;
+    if (a === "go") { S.page === "write" && grabForm(); S.page = e.dataset.p; S.open = null; S.vapidOut = e.dataset.p === "more" ? S.vapidOut : ""; render(); e.dataset.p === "more" && subCheck().then(render); window.scrollTo(0, 0); }
+    else if (a === "filter") { S.filter = e.dataset.f; S.open = null; render(); }
+    else if (a === "open") openPost(e.dataset.id);
+    else if (a === "reload") load();
+    else if (a === "w-target") { grabForm(); S.form.target = e.dataset.v; render(); }
+    else if (a === "w-imp") { grabForm(); S.form.important = !S.form.important; render(); }
+    else if (a === "w-save") savePost();
+    else if (a === "join") join();
+    else if (a === "del") { ev.stopPropagation(); if (confirm("이 글을 지울까요?")) API.delPost(e.dataset.id).then(function () { toast("지웠어요"); S.open = null; return load(); }).catch(function (x) { toast(emsg(x)); }); }
+    else if (a === "m-save") API.saveMe(UID, { name: document.getElementById("m-name").value.trim() || S.me.name, team: +document.getElementById("m-team").value }).then(function (m) { S.me = m; toast("저장했어요"); return load(); }).catch(function (x) { toast(emsg(x)); });
+    else if (a === "push-on") pushOn();
+    else if (a === "push-off") pushOff();
+    else if (a === "a-code") API.setInvite(document.getElementById("a-code").value.trim()).then(function () { document.getElementById("a-code").value = ""; toast("초대 코드를 바꿨어요"); }).catch(function (x) { toast(emsg(x)); });
+    else if (a === "a-vapid") makeVapid();
+    else if (a === "leave") { if (confirm("이 기기에서 나갈까요? 다시 들어오려면 초대 코드가 필요해요.")) pushOff().catch(function () {}).then(function () { return API.signOut(); }).then(function () { S.me = null; UID = null; S.posts = []; render(); }); }
+  });
+  document.addEventListener("keydown", function (ev) {
+    var e = ev.target;
+    if ((ev.key === "Enter" || ev.key === " ") && e.matches && e.matches("[role=button][data-act]")) { ev.preventDefault(); e.click(); }
+    if (ev.key === "Enter" && e.id && /^j-/.test(e.id)) join();
+  });
+  document.addEventListener("visibilitychange", function () { !document.hidden && S.me && S.page === "feed" && load(); });
+  "serviceWorker" in navigator && navigator.serviceWorker.addEventListener("message", function (ev) {
+    if (ev.data && "open" in ev.data && S.me) { S.page = "feed"; S.filter = "all"; load().then(function () { ev.data.open && (S.open = null, openPost(ev.data.open)); }); }
+  });
+
+  async function start() {
+    if (window.__LEO_FAKE__) API = window.__LEO_FAKE__;
+    else {
+      if (!CFG.url || !CFG.key) return ($app.innerHTML = setupPage("아직 서버 설정이 안 되어 있어요 · config.js 에 프로젝트 주소와 공개 키를 넣어 주세요."));
+      if (!window.supabase) return ($app.innerHTML = setupPage("서버 연결 프로그램을 불러오지 못했어요 · 인터넷 연결을 확인하고 새로 고쳐 주세요."));
+      API = realApi();
+    }
+    try {
+      UID = await API.uid();
+      S.me = UID ? await API.me(UID) : null;
+    } catch (e) { S.err = emsg(e); }
+    render();
+    if (S.me) {
+      "serviceWorker" in navigator && swReg().catch(function () {});
+      await load();
+      var m = /#p=([\w-]+)/.exec(location.hash);
+      m && openPost(m[1]);
+    }
+  }
+  start();
+})();
+</script>
+</body>
+</html>
