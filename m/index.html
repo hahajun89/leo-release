@@ -69,7 +69,7 @@ code.k{display:block;background:#F6F2E9;border-radius:8px;padding:.5rem .6rem;fo
 <script>
 (function () {
   "use strict";
-  var VER = "0.1.1";
+  var VER = "0.1.2";
   var CFG = window.LEO_CONFIG || {};
   var $app = document.getElementById("app");
   var S = { page: "feed", filter: "all", open: null, me: null, members: [], posts: [], busy: false, err: "", form: null };
@@ -96,7 +96,7 @@ code.k{display:block;background:#F6F2E9;border-radius:8px;padding:.5rem .6rem;fo
     t.setAttribute("role", "status");
     t.textContent = msg;
     document.body.appendChild(t);
-    setTimeout(function () { t.remove(); }, 3800);
+    setTimeout(function () { t.remove(); }, msg.length > 40 ? 12000 : 3800);
   }
   function emsg(e) {
     var m = (e && (e.message || e.error_description || e.msg)) || String(e);
@@ -117,7 +117,16 @@ code.k{display:block;background:#F6F2E9;border-radius:8px;padding:.5rem .6rem;fo
       members: async function () { return chk(await sb.from("members").select("id,name,team,role").order("team").order("name")); },
       posts: async function () { return chk(await sb.from("posts").select("*, reads(member)").order("created_at", { ascending: false }).limit(60)); },
       addPost: async function (p) { return chk(await sb.from("posts").insert(p).select().single()); },
-      notify: async function (id) { var r = await sb.functions.invoke("push", { body: { id: id } }); if (r.error) throw r.error; return r.data; },
+      notify: async function (id) {
+        var r = await sb.functions.invoke("push", { body: { id: id } });
+        if (r.error) {
+          // 서버가 돌려준 상태와 글을 그대로 알려 줌 (원인을 찾기 쉽게)
+          var st = "", tx = "";
+          try { var c = r.error.context; if (c && c.status) { st = c.status; tx = (await c.text()).slice(0, 140); } } catch (e) {}
+          throw new Error((st ? "서버 " + st + " · " : "") + (tx || r.error.message || String(r.error)));
+        }
+        return r.data;
+      },
       delPost: async function (id) { chk(await sb.from("posts").delete().eq("id", id)); },
       read: async function (post, uid) { var r = await sb.from("reads").upsert({ post: post, member: uid }, { onConflict: "post,member", ignoreDuplicates: true }); if (r.error) throw r.error; },
       saveMe: async function (uid, v) { return chk(await sb.from("members").update(v).eq("id", uid).select().single()); },
@@ -306,7 +315,13 @@ code.k{display:block;background:#F6F2E9;border-radius:8px;padding:.5rem .6rem;fo
       S.form = null; S.page = "feed"; S.filter = "all";
       toast("공지를 올렸어요");
       // 알림 보내기 (실패해도 글은 이미 올라감)
-      API.notify && np && API.notify(np.id).then(function (r) { r && r.sent && toast("공지를 올렸어요 · " + r.sent + "대에 알림을 보냈어요"); }).catch(function () {});
+      API.notify && np && API.notify(np.id).then(function (r) {
+        r = r || {};
+        toast(r.sent ? "공지를 올렸어요 · " + r.sent + "대에 알림을 보냈어요" + (r.failed ? " (" + r.failed + "대 실패)" : "")
+          : r.failed ? "공지는 올렸어요 · 알림 " + r.failed + "대 모두 실패했어요"
+          : r.skip ? "공지는 올렸어요 · 알림은 건너뛰었어요 (이미 보냈거나 글을 찾지 못함)"
+          : "공지를 올렸어요 · 알림을 켠 다른 기기가 아직 없어요");
+      }).catch(function (e) { toast("공지는 올렸어요 · 알림을 보내지 못했어요 · " + emsg(e)); });
       await load();
     } catch (e) { S.busy = false; render(); toast(emsg(e)); }
   }
