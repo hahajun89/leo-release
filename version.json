@@ -1,6 +1,6 @@
 {
- "ver": "2.79.1",
+ "ver": "2.79.2",
  "file": "leo.html",
- "sha256": "2427a467ff9768b82b36ed8bca91439518e14a37bfca3bd5ca59e5d9691adbb2",
- "notes": "LEO 2.79.1 — 업데이트 내역 중요한 말 강조 · 앱 정보 글자 폭"
+ "sha256": "bb83dab4d04dab58c208a1381fe7c50ef53ad7f7d82b436022bd4b72e723eacb",
+ "notes": "LEO 2.79.2 — 업데이트 내역 줄을 누르면 그 화면으로 바로 가기"
 }
