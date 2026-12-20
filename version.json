@@ -1,6 +1,6 @@
 {
- "ver": "2.81.1",
+ "ver": "2.81.2",
  "file": "leo.html",
- "sha256": "ccab678debecfa7ebe65c8a872325fdad7c8242a3ce92c175090225343df6e7c",
- "notes": "진행 업무 · 설정 화면 정리"
+ "sha256": "2e9905336f388b00197b22ec5c72f4b7e699ed79c3fab30a7cbaa35641415f6b",
+ "notes": "진행 업무 알림 모양 고침"
 }
